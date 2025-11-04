@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完了 - サービス名</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/complete.css') }}">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-left">
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <h1 class="header-title">「サービス名」</h1>
+        </div>
+        <div class="header-right">
+            <span class="header-user">○○○○様</span>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- サイドバー -->
+        <aside class="sidebar" id="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active">納品書OCR</li>
+                <li class="sidebar-item">請求書OCR</li>
+                <li class="sidebar-item">料金</li>
+                <li class="sidebar-item">お問い合わせ</li>
+            </ul>
+        </aside>
+
+        <!-- メインコンテンツ -->
+        <main class="main-content">
+            <div class="final-complete-container">
+                <div class="final-complete-content">
+                    <h2 class="final-title">完了</h2>
+                    <p class="final-subtitle">お疲れさまでした</p>
+
+                    <div class="final-illustration">
+                        <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+                            <!-- お疲れさまイラスト風のSVG -->
+                            <circle cx="100" cy="80" r="30" fill="#E3F2FD"/>
+                            <ellipse cx="100" cy="140" rx="60" ry="40" fill="#0288D1"/>
+                            <path d="M70 140 Q100 160 130 140" stroke="#01579B" stroke-width="3" fill="none"/>
+                        </svg>
+                    </div>
+
+                    <div class="complete-actions">
+                        <button type="button" class="btn btn-secondary" onclick="location.href='{{ url_for('dashboard') }}'">TOPへ</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ハンバーガーメニュー
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

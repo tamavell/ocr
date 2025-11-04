@@ -1,0 +1,149 @@
+/* ログイン画面専用スタイル */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+    background: white;
+    overflow: hidden;
+}
+
+/* 背景の装飾 - 右上の緑の丸 */
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: #E8F5E9;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+/* 背景の装飾 - 左下のベージュの丸 */
+.login-container::after {
+    content: '';
+    position: absolute;
+    bottom: -200px;
+    left: -200px;
+    width: 600px;
+    height: 600px;
+    background: #FFF9E6;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.login-header {
+    margin-bottom: 40px;
+    z-index: 1;
+}
+
+.login-card {
+    background: var(--bg-white);
+    border-radius: 30px;
+    padding: 60px 80px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    max-width: 600px;
+    width: 100%;
+    z-index: 1;
+    position: relative;
+}
+
+.login-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--text-primary);
+}
+
+.login-form {
+    width: 100%;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9rem;
+}
+
+.link-highlight {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* エラーメッセージ（ログイン画面用） */
+.error-message {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--error-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* パスワードリセット画面 */
+.reset-description {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.success-box {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.success-title {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.success-text {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 40px 30px;
+    }
+
+    .login-container::before,
+    .login-container::after {
+        display: none;
+    }
+
+    .service-title {
+        font-size: 2rem;
+    }
+
+    .login-title {
+        font-size: 1.5rem;
+    }
+
+    .btn-back {
+        position: static;
+        margin-top: 20px;
+        width: 100%;
+    }
+}

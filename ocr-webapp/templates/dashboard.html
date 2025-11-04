@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>納品書OCR - サービス名</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-left">
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <h1 class="header-title">「サービス名」</h1>
+        </div>
+        <div class="header-right">
+            <span class="header-user">○○○○様</span>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- サイドバー -->
+        <aside class="sidebar" id="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active" data-page="nohin-ocr">納品書OCR</li>
+                <li class="sidebar-item" data-page="seikyu-ocr">請求書OCR</li>
+                <li class="sidebar-item" data-page="pricing">料金</li>
+                <li class="sidebar-item" data-page="contact">お問い合わせ</li>
+            </ul>
+        </aside>
+
+        <!-- メインコンテンツ -->
+        <main class="main-content">
+            <div class="content-header">
+                <h2 class="page-title">納品書をアップロードしてください</h2>
+            </div>
+
+            <!-- ステップ1: 納品書アップロード -->
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-box">
+                    <div class="upload-icon-wrapper">
+                        <div class="icon-circle">
+                            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#00BCD4" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <p class="upload-title">ドラッグ&ドロップ</p>
+                        <p class="upload-subtitle">またはファイルを選択</p>
+                        <button type="button" class="btn btn-primary" id="selectFileBtn">ファイルを選択</button>
+                        <p class="upload-note">サポートされるファイル：JPG、PDF</p>
+                    </div>
+                    <input type="file" id="fileInput" accept="image/*,.pdf" style="display: none;">
+                </div>
+
+                <div class="upload-description">
+                    <div class="description-item">
+                        <div class="description-icon">🤖</div>
+                        <p class="description-text">納品書を一括でデータ化しCSVに変換</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ステップ2: CSVフォーマット選択 -->
+            <div class="csv-section" id="csvSection" style="display: none;">
+                <h3 class="section-title">出力するCSVファイルを選択してください</h3>
+                
+                <div class="csv-upload-box">
+                    <div class="csv-icon-wrapper">
+                        <div class="csv-icon">📊</div>
+                        <p class="csv-description">高精度の画像認識をしCSVに出力</p>
+                    </div>
+                    <div class="upload-icon-wrapper">
+                        <div class="icon-circle">
+                            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#00BCD4" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <p class="upload-title">ドラッグ&ドロップ</p>
+                        <p class="upload-subtitle">またはファイルを選択</p>
+                        <button type="button" class="btn btn-primary" id="selectCsvBtn">ファイルを選択</button>
+                        <p class="upload-note">サポートされるファイル：CSV</p>
+                    </div>
+                    <input type="file" id="csvInput" accept=".csv" style="display: none;">
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-secondary" id="executeBtn">実行開始</button>
+                </div>
+            </div>
+
+            <!-- プレビューセクション -->
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <div class="preview-images">
+                    <div class="preview-item">
+                        <h4>選択した画像</h4>
+                        <img id="previewImg" alt="プレビュー">
+                    </div>
+                    <div class="preview-item">
+                        <h4>選択したCSVフォーマット</h4>
+                        <p id="csvFileName"></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ローディングモーダル -->
+    <div class="loading-modal" id="loadingModal" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">実行中</p>
+            <p class="loading-progress"><span id="progressText">60</span>/100%</p>
+            <p class="loading-status">実行中</p>
+            <button type="button" class="btn btn-secondary" id="cancelBtn">キャンセル</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

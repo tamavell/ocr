@@ -1,0 +1,241 @@
+/* メインダッシュボード用スタイル */
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.main-content {
+    margin-top: 70px;
+    flex: 1;
+    padding: 40px;
+    background: #F0F4F8;
+}
+
+.content-header {
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding-left: 15px;
+    border-left: 4px solid var(--primary-color);
+}
+
+/* アップロードセクション */
+.upload-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.upload-box {
+    background: white;
+    border-radius: 15px;
+    padding: 60px 40px;
+    border: 3px dashed #BDBDBD;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.upload-box:hover {
+    border-color: var(--primary-color);
+    background: rgba(0, 188, 212, 0.02);
+}
+
+.upload-box.dragover {
+    border-color: var(--primary-color);
+    background: rgba(0, 188, 212, 0.05);
+    transform: scale(1.02);
+}
+
+.upload-icon-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(0, 188, 212, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.upload-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.upload-subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.upload-note {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 15px;
+}
+
+/* アップロード説明 */
+.upload-description {
+    background: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.description-item {
+    text-align: center;
+}
+
+.description-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.description-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* CSV選択セクション */
+.csv-section {
+    margin-top: 40px;
+}
+
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 30px;
+    padding-left: 15px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.csv-upload-box {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 30px;
+}
+
+.csv-icon-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.csv-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+}
+
+.csv-description {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* アクションボタン */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* プレビューセクション */
+.preview-section {
+    margin-top: 40px;
+}
+
+.preview-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.preview-item {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.preview-item h4 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.preview-item img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* サイドバー（モバイル対応） */
+.sidebar {
+    transition: transform 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        transform: translateX(-100%);
+        z-index: 99;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .upload-section {
+        grid-template-columns: 1fr;
+    }
+
+    .csv-upload-box {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-images {
+        grid-template-columns: 1fr;
+    }
+}
